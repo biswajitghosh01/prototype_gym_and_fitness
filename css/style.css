@@ -200,15 +200,16 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.5)}
   background:var(--panel);
 }
 .schedule-table th:first-child,
-.schedule-table td:first-child{text-align:center}
-.schedule-table th:nth-child(3){text-align:center}
-.schedule-table th:nth-child(4){text-align:center}
-.schedule-table th:nth-child(5){text-align:center}
+.schedule-table td:first-child{text-align:center;vertical-align:middle}
+.schedule-table th:nth-child(3){text-align:center;vertical-align:middle}
+.schedule-table th:nth-child(4){text-align:center;vertical-align:middle}
+.schedule-table th:nth-child(5){text-align:center;vertical-align:middle}
 .schedule-table tbody td{
   padding:14px 16px;
   border-bottom:1px solid var(--line);
   font-size:.9rem;
   color:var(--text);
+  vertical-align:middle
 }
 .schedule-table tbody tr:last-child td{border-bottom:none}
 .schedule-table tbody tr:hover{background:rgba(200,245,66,.06)}
