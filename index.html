@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PULSE — Gym & Fitness Studio | Train Hard. Stay Human.</title>
+<meta name="description" content="PULSE is a high-energy gym & fitness studio. Strength, HIIT, Yoga, Boxing & personal coaching. Book a free trial on WhatsApp." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8f542'/><text x='50' y='68' font-size='58' font-family='Arial Black' font-weight='900' text-anchor='middle' fill='%23000'>P</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800;900&family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ══════════ ANNOUNCEMENT ══════════ -->
+<div class="announce">
+  <span class="announce-dot"></span>
+  <p><strong>New year, new you:</strong> 7-day free pass + zero joining fee this week</p>
+  <button class="announce-link" data-wa="trial">Claim on WhatsApp →</button>
+</div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header id="header">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo">PULSE<span>•</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#programs">Programs</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#pricing">Membership</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#stories">Stories</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm hide-sm" data-wa="general">💬 WhatsApp us</button>
+      <div id="authArea">
+        <button class="btn btn-ghost btn-sm" onclick="openAuth('login')">Log in</button>
+        <button class="btn btn-primary btn-sm" onclick="openAuth('signup')">Join now</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-shade"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <div class="eyebrow"><span class="pulse-dot"></span> Gym &amp; Fitness Studio — Open 5 AM · 11 PM</div>
+      <h1>STRONG<br/>LOOKS<br/><em>GOOD</em><span class="outline">ON YOU.</span></h1>
+      <p class="hero-sub">Strength floors, sweat-drenched HIIT, sunrise yoga and coaches who actually coach. Your first week is on us — come feel the energy before you pay a rupee.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary btn-lg" onclick="openAuth('signup')">Start free week →</button>
+        <button class="btn btn-wa btn-lg" data-wa="trial">💬 Book trial on WhatsApp</button>
+      </div>
+      <div class="hero-proof">
+        <div class="avatars">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" />
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" />
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="" />
+          <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" />
+          <span>+2.4k</span>
+        </div>
+        <div><strong>★★★★★ 4.9</strong><small>from 2,400+ members</small></div>
+      </div>
+    </div>
+
+    <div class="hero-card reveal" id="heroCard">
+      <div class="hero-card-top"><span>🔥 Live at PULSE now</span><span class="live-badge">● LIVE</span></div>
+      <div class="hero-class-now">
+        <div><small>Next class</small><strong id="nextClassName">Power HIIT</strong></div>
+        <div class="text-right"><small>Coach</small><strong id="nextClassCoach">Coach Arjun</strong></div>
+        <div class="text-right"><small>Starts in</small><strong id="nextClassTime">—</strong></div>
+      </div>
+      <div class="capacity"><div class="capacity-head"><span>Spots filled</span><span id="capacityLabel">14 / 20</span></div><div class="bar"><i id="capacityBar" style="width:70%"></i></div></div>
+      <button class="btn btn-primary w100" id="heroBookBtn">Reserve my spot</button>
+      <div class="hero-mini-stats">
+        <div><strong data-count="2400">0</strong><small>Members</small></div>
+        <div><strong data-count="38">0</strong><small>Classes / week</small></div>
+        <div><strong data-count="12">0</strong><small>Expert coaches</small></div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#programs">Scroll ↓</a>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- ══════════ PROGRAMS ══════════ -->
+<section class="section" id="programs">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="kicker">01 — Programs</span><h2>Pick your<br/><em>poison.</em></h2></div>
+      <p>Every program includes warm-up, coaching and a finisher. Filter by vibe, book in one tap — we’ll confirm on WhatsApp.</p>
+    </div>
+    <div class="filter-row" id="programFilters"></div>
+    <div class="grid grid-3" id="programGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════ WHY / SPLIT ══════════ -->
+<section class="section split-section">
+  <div class="container split">
+    <div class="split-media reveal">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1200&auto=format&fit=crop" alt="Athlete training in a dark modern gym" />
+      <div class="float-badge"><strong>500+</strong><small>Transformations</small></div>
+      <div class="float-badge badge-2">🏆<small>Best-rated studio<br/>in the city ’26</small></div>
+    </div>
+    <div class="split-copy reveal">
+      <span class="kicker">Why PULSE</span>
+      <h2>Not just a gym.<br/>A <em>daily ritual.</em></h2>
+      <div class="feature-list">
+        <div class="feature"><span>⚡</span><div><strong>Book in 10 seconds</strong><p>Reserve classes, track streaks and chat with your coach — right from your account.</p></div></div>
+        <div class="feature"><span>💬</span><div><strong>WhatsApp-first support</strong><p>Questions, plans, plateaus? Message us anytime. Replies in minutes, not days.</p></div></div>
+        <div class="feature"><span>📈</span><div><strong>Coached, measured, real</strong><p>Quarterly body-composition scans, personal records board and nutrition check-ins.</p></div></div>
+        <div class="feature"><span>🎧</span><div><strong>Zero-intimidation energy</strong><p>First-timers to competitors — everyone starts somewhere. We’ll meet you there.</p></div></div>
+      </div>
+      <div class="split-ctas">
+        <button class="btn btn-primary" onclick="openAuth('signup')">Create free account</button>
+        <button class="btn btn-outline-light" data-wa="tour">Book a free tour 💬</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRAINERS ══════════ -->
+<section class="section" id="trainers">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="kicker">02 — Coaches</span><h2>Meet your<br/><em>corner team.</em></h2></div>
+      <p>Certified, obsessed, and on WhatsApp. Tap “Chat” to ask anything — form, food, or your first workout.</p>
+    </div>
+    <div class="grid grid-4" id="trainerGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════ PRICING ══════════ -->
+<section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div><span class="kicker">03 — Membership</span><h2>Simple pricing.<br/><em>Serious value.</em></h2></div>
+      <p>No hidden fees. Cancel anytime. Every plan starts with a free week.</p>
+    </div>
+    <div class="billing-toggle reveal">
+      <span id="labelMonthly" class="active">Monthly</span>
+      <button class="switch" id="billingSwitch" aria-label="Toggle billing period"><i></i></button>
+      <span id="labelAnnual">Annual <b class="save-pill">Save 33%</b></span>
+    </div>
+    <div class="grid grid-3" id="planGrid"></div>
+    <p class="pricing-note reveal">💳 UPI, cards &amp; cash accepted · Student &amp; couple discounts on WhatsApp · <button class="linklike" data-wa="discount">Ask for offers →</button></p>
+  </div>
+</section>
+
+<!-- ══════════ SCHEDULE ══════════ -->
+<section class="section" id="schedule">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="kicker">04 — Timetable</span><h2>Today’s<br/><em>line-up.</em></h2></div>
+      <p>Tap a day, reserve a spot. Members book instantly from their dashboard; guests confirm on WhatsApp.</p>
+    </div>
+    <div class="day-row" id="dayRow"></div>
+    <div class="schedule-list" id="scheduleList"></div>
+  </div>
+</section>
+
+<!-- ══════════ BMI + GOAL ══════════ -->
+<section class="section bmi-section" id="bmi">
+  <div class="container bmi-wrap reveal">
+    <div class="bmi-copy">
+      <span class="kicker">Know your numbers</span>
+      <h2>30-second<br/><em>body check.</em></h2>
+      <p>Drag, tap, done. Get your BMI instantly — then send it to a coach on WhatsApp for a free, honest read on where to start.</p>
+      <ul class="bmi-tips">
+        <li>✓ Goal-based starter plan, free</li><li>✓ Nutrition basics, no fad diets</li><li>✓ Re-check every 30 days in your account</li>
+      </ul>
+    </div>
+    <div class="bmi-card">
+      <div class="bmi-display"><small>Your BMI</small><strong id="bmiValue">24.2</strong><span class="bmi-state" id="bmiState">Healthy</span></div>
+      <div class="bmi-scale"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><em id="bmiMarker"></em></div>
+      <div class="bmi-scale-labels"><span>Under</span><span>Healthy</span><span>Over</span><span>High</span></div>
+      <label>Height <b><span id="hVal">175</span> cm</b><input type="range" id="heightInput" min="130" max="210" value="175" /></label>
+      <label>Weight <b><span id="wVal">74</span> kg</b><input type="range" id="weightInput" min="35" max="150" value="74" /></label>
+      <label>Age <b><span id="aVal">28</span> yrs</b><input type="range" id="ageInput" min="14" max="80" value="28" /></label>
+      <p class="bmi-hint" id="bmiHint">You’re in a great base zone — strength + protein will take you far.</p>
+      <button class="btn btn-wa w100" id="bmiWaBtn">💬 Send my BMI to a coach</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STORIES ══════════ -->
+<section class="section" id="stories">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="kicker">05 — Member stories</span><h2>Real people.<br/><em>Real receipts.</em></h2></div>
+      <div class="story-nav"><button id="storyPrev" aria-label="Previous">←</button><button id="storyNext" aria-label="Next">→</button></div>
+    </div>
+    <div class="story-stage reveal" id="storyStage"></div>
+    <div class="transform-strip" id="transformStrip"></div>
+  </div>
+</section>
+
+<!-- ══════════ CTA BANNER ══════════ -->
+<section class="cta-banner reveal">
+  <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1800&auto=format&fit=crop" alt="" />
+  <div class="container cta-inner">
+    <h2>Your first week is <em>free.</em><br/>Your excuses aren’t.</h2>
+    <div class="cta-btns">
+      <button class="btn btn-primary btn-lg" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Claim free week</button>
+      <button class="btn btn-wa btn-lg" data-wa="trial">💬 Claim on WhatsApp</button>
+    </div>
+    <small>No card required · Takes 20 seconds</small>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT / TRIAL ══════════ -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="kicker">06 — Say hello</span>
+      <h2>Book your<br/><em>free trial.</em></h2>
+      <p class="muted">Tell us your goal and we’ll reply on WhatsApp within minutes during studio hours (5 AM – 11 PM).</p>
+      <div class="contact-info">
+        <div>📍 <div><strong>PULSE Studio</strong><small>2nd Floor, FitHub Arcade, MG Road</small></div></div>
+        <div>🕐 <div><strong>Open daily</strong><small>5:00 AM – 11:00 PM</small></div></div>
+        <div>📞 <div><strong>Call / WhatsApp</strong><small id="footerPhone">+91 98765 43210</small></div></div>
+      </div>
+      <button class="btn btn-wa" data-wa="general">💬 Chat on WhatsApp instead</button>
+    </div>
+    <form class="trial-form reveal" id="trialForm">
+      <h3>Get my free trial → WhatsApp</h3>
+      <label>Your name<input required id="tName" placeholder="e.g. Priya Sharma" /></label>
+      <label>Phone (WhatsApp)<input required id="tPhone" type="tel" placeholder="98765 43210" /></label>
+      <div class="two">
+        <label>Goal<select id="tGoal"><option>Fat loss</option><option>Muscle gain</option><option>Strength</option><option>General fitness</option><option>Sports performance</option></select></label>
+        <label>Preferred time<select id="tTime"><option>Morning (5–9 AM)</option><option>Midday (9 AM–4 PM)</option><option>Evening (4–9 PM)</option><option>Night (9–11 PM)</option></select></label>
+      </div>
+      <label>Anything we should know?<textarea id="tMsg" rows="3" placeholder="Beginner, knee issue, want personal training…"></textarea></label>
+      <button class="btn btn-wa w100 btn-lg" type="submit">💬 Send &amp; book on WhatsApp</button>
+      <small class="form-note">Opens WhatsApp with your details pre-filled. No spam, ever.</small>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container footer-grid">
+    <div><a href="#home" class="logo">PULSE<span>•</span></a><p>Train hard. Stay human. A neighbourhood gym &amp; fitness studio built for real life.</p>
+      <div class="socials"><a href="#" aria-label="Instagram">◎ IG</a><a href="#" aria-label="YouTube">▶ YT</a><a href="#" aria-label="Facebook">f FB</a><button data-wa="general" aria-label="WhatsApp">💬 WA</button></div></div>
+    <div><h4>Explore</h4><a href="#programs">Programs</a><a href="#trainers">Coaches</a><a href="#pricing">Membership</a><a href="#schedule">Schedule</a></div>
+    <div><h4>Members</h4><a href="#" onclick="openAuth('signup');return false;">Create account</a><a href="#" onclick="openAuth('login');return false;">Log in</a><a href="#bmi">BMI check</a><a href="#" data-wa="trial">Free trial</a></div>
+    <div><h4>Studio hours</h4><p>Mon–Sun<br/>5:00 AM – 11:00 PM<br/><br/>Staffed hours<br/>7 AM – 9 PM</p></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 PULSE Studio. All rights reserved.</span><span>Made with sweat 💪</span></div>
+</footer>
+
+<!-- ══════════ FLOATING WHATSAPP ══════════ -->
+<div class="wa-widget">
+  <div class="wa-menu" id="waMenu">
+    <div class="wa-menu-head"><strong>👋 Hey from PULSE!</strong><p>Replies in minutes · 5 AM–11 PM</p></div>
+    <button data-wa="trial">🎟️ Book my free trial</button>
+    <button data-wa="pricing">💰 Membership prices</button>
+    <button data-wa="trainer">🧑‍🏫 Talk to a personal trainer</button>
+    <button data-wa="tour">📍 Visit / studio tour</button>
+  </div>
+  <button class="wa-fab" id="waFab" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 2 6.4L4 29l7.9-2c1.3.7 2.7 1 4.1 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.5 1.6-2.2 1.6-.6.1-1.3.3-4.3-.9-3.6-1.4-5.9-5.1-6.1-5.4-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4.9-.4h.7c.2 0 .5 0 .8.6l1.1 2.7c.1.2.1.4 0 .6l-.5.8-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.3-.3.5-.3.9-.1l2.7 1.3c.4.2.7.3.8.5 0 .1 0 .8-.3 1.5z"/></svg><span class="wa-badge">1</span></button>
+</div>
+
+<!-- ══════════ AUTH MODAL ══════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal auth-modal">
+    <button class="modal-x" onclick="closeAuth()">✕</button>
+    <div class="auth-brand">PULSE<span>•</span><small>Gym &amp; Fitness Studio</small></div>
+    <div class="auth-tabs">
+      <button id="tabLogin" onclick="switchAuthTab('login')">Log in</button>
+      <button id="tabSignup" class="active" onclick="switchAuthTab('signup')">Create account</button>
+    </div>
+
+    <form id="signupForm" class="auth-form">
+      <p class="auth-sub">Free account = book classes, track goals, chat with coaches.</p>
+      <label>Full name<input id="sName" required placeholder="Your name" /></label>
+      <label>Email<input id="sEmail" type="email" required placeholder="you@email.com" /></label>
+      <label>WhatsApp number<input id="sPhone" required type="tel" placeholder="98765 43210" /></label>
+      <label>Password<input id="sPass" type="password" required minlength="6" placeholder="Min. 6 characters" /></label>
+      <label>Your main goal<select id="sGoal"><option>Fat loss</option><option>Muscle gain</option><option>Strength</option><option>General fitness</option><option>Sports performance</option></select></label>
+      <button class="btn btn-primary w100 btn-lg" type="submit">Create my account →</button>
+      <p class="auth-err" id="signupErr"></p>
+    </form>
+
+    <form id="loginForm" class="auth-form hidden">
+      <p class="auth-sub">Welcome back. Your streak missed you.</p>
+      <label>Email<input id="lEmail" type="email" required placeholder="you@email.com" /></label>
+      <label>Password<input id="lPass" type="password" required placeholder="••••••••" /></label>
+      <button class="btn btn-primary w100 btn-lg" type="submit">Log in →</button>
+      <button class="btn btn-outline-light w100" type="button" id="demoLoginBtn">⚡ Try demo account instantly</button>
+      <p class="auth-err" id="loginErr"></p>
+    </form>
+    <p class="auth-fine">🔒 Stored only on this device for this prototype. In production, connect Firebase/Supabase.</p>
+  </div>
+</div>
+
+<!-- ══════════ DASHBOARD DRAWER ══════════ -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDashboard()"></div>
+<aside class="drawer" id="dashboard">
+  <button class="modal-x" onclick="closeDashboard()">✕</button>
+  <div class="dash-head">
+    <div class="dash-avatar" id="dashAvatar">P</div>
+    <div><h3 id="dashName">Member</h3><p id="dashEmail">—</p><span class="dash-plan" id="dashPlan">Free trial</span></div>
+  </div>
+  <div class="dash-stats">
+    <div><strong id="statBookings">0</strong><small>Classes booked</small></div>
+    <div><strong id="statGoal">—</strong><small>Goal</small></div>
+    <div><strong id="statStreak">1 🔥</strong><small>Day streak</small></div>
+  </div>
+  <div class="dash-actions">
+    <button class="btn btn-wa w100" data-wa="member">💬 Message my coach on WhatsApp</button>
+    <button class="btn btn-outline-light w100" onclick="closeDashboard();openAuth('signup')">+ Add another member</button>
+  </div>
+  <h4 class="dash-h">📅 My upcoming classes</h4>
+  <div id="myBookings" class="my-bookings"></div>
+  <h4 class="dash-h">⚙️ Account</h4>
+  <div class="dash-links">
+    <button onclick="editGoal()">🎯 Change my goal</button>
+    <button data-wa="plan">💳 Ask about membership plans</button>
+    <button class="danger" onclick="logout()">Log out</button>
+  </div>
+  <p class="auth-fine">Tip: tap “Book” on any class to add it here instantly.</p>
+</aside>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
