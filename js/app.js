@@ -316,19 +316,27 @@ function renderSchedule(){
   const user = currentUser();
   const booked = user ? getBookings(user.email) : [];
   const rows = SCHEDULE[activeDay] || [];
-  $("#scheduleList").innerHTML = rows.length ? rows.map(([time,name,coach,spots])=>{
+  const tbody = $("#scheduleTableBody");
+  if(!rows.length){
+    tbody.innerHTML = `<tr><td colspan="5" class="empty-td">😴 No classes this day — open gym all day!</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(([time,name,coach,spots])=>{
     const isFull = spots==="FULL";
     const mine = booked.some(b=>b.day===activeDay && b.time===time && b.name===name);
-    return `<div class="sched-row">
-      <span class="sched-time">${time}</span>
-      <div class="sched-name"><strong>${name}</strong><small>${activeDay} · 45–60 min</small></div>
-      <span class="sched-coach">Coach ${coach}</span>
-      <span class="sched-spots ${spots==="3 spots left"||spots==="2 spots left"?"low":""}">${spots}</span>
-      ${mine ? `<button class="btn booked" disabled>✓ Booked</button>`
-        : isFull ? `<button class="btn btn-ghost" onclick="openWA('Hi PULSE! ${name} on ${activeDay} at ${time} is full — please add me to the waitlist 🙏')">Waitlist 💬</button>`
-        : `<button class="btn btn-primary" onclick='bookClass({day:"${activeDay}",time:"${time}",name:"${name}",coach:"${coach}"})'>Book spot</button>`}
-    </div>`;
-  }).join("") : `<div class="empty-box">😴 No classes this day — open gym all day!</div>`;
+    const spotsCls = spots==="3 spots left"||spots==="2 spots left"?"low":"";
+    return `<tr class="sched-row">
+      <td class="sched-time">${time}</td>
+      <td class="sched-name"><strong>${name}</strong><small>${activeDay} · 45–60 min</small></td>
+      <td class="sched-coach">Coach ${coach}</td>
+      <td class="sched-spots ${spotsCls}">${spots}</td>
+      <td class="sched-action">
+        ${mine ? `<button class="btn booked" disabled>✓ Booked</button>`
+          : isFull ? `<button class="btn btn-ghost" onclick="openWA('Hi PULSE! ${name} on ${activeDay} at ${time} is full — please add me to the waitlist 🙏')">Waitlist 💬</button>`
+          : `<button class="btn btn-primary" onclick='bookClass({day:"${activeDay}",time:"${time}",name:"${name}",coach:"${coach}"})'>Book spot</button>`}
+      </td>
+    </tr>`;
+  }).join("");
 }
 
 /* ══════════ BMI ══════════ */
